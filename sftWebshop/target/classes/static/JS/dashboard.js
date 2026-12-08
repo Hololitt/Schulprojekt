@@ -78,3 +78,25 @@ function renderDashboardProducts(products, emptyMessage = "Die Artikelliste ist 
 
 window.loadAllProducts = loadAllProducts;
 window.renderDashboardProducts = renderDashboardProducts;
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("search");
+
+    if (query) {
+        const input = document.getElementById("search");
+
+        if (input) {
+            input.value = query;
+        }
+
+        runSearch(query);
+
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+    }
+});

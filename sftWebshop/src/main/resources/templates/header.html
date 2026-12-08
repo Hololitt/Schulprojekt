@@ -3,8 +3,9 @@
         <a href="/dashboard.html" class="logo">SFT-Ebay</a>
 
         <div class="search-bar-container">
-            <form id="searchForm" onsubmit="event.preventDefault(); search();">
-                <input type="text" id="search" placeholder="Suche" autocomplete="off">
+            <form id="searchForm" onsubmit="search(event)">
+                <input type="text" id="search"
+                       placeholder="Suche" autocomplete="off">
                 <button type="submit" id="submit">Suchen</button>
             </form>
             <div id="searchResultsContainer" class="search-dropdown"></div>

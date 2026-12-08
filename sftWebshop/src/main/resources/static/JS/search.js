@@ -99,3 +99,14 @@ document.addEventListener("click", (event) => {
         window.loadAllProducts();
     }
 });
+
+function searchFromProfile(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("dashboardSearchInput");
+    const query = input.value.trim();
+
+    if (!query) return;
+
+    window.location.href = `/?search=${encodeURIComponent(query)}`;
+}

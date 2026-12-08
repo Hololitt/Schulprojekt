@@ -39,7 +39,7 @@ productRepository.save(newProduct);
     }
 
     public List<ProductDTO> searchProductsByTitle(String title){
-List<Product> products = productRepository.findAllByTitle(title);
+List<Product> products = productRepository.findAByTitle(title);
 
 List<ProductDTO> productsDTO = new ArrayList<>();
 
