@@ -1,6 +1,7 @@
 package com.webshop.sftWebshop.services;
 
 import com.webshop.sftWebshop.DTOs.UserSearchResponse;
+import com.webshop.sftWebshop.interfaces.IUserService;
 import com.webshop.sftWebshop.models.User;
 import com.webshop.sftWebshop.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +11,7 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class UserService implements IUserService {
     private final UserRepository userRepository;
 
 

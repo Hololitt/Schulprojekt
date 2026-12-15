@@ -4,7 +4,7 @@ import com.webshop.sftWebshop.DTOs.ProductCreationForm;
 import com.webshop.sftWebshop.DTOs.ProductDTO;
 import com.webshop.sftWebshop.config.CurrentUserProvider;
 import com.webshop.sftWebshop.enums.OperationStatus;
-import com.webshop.sftWebshop.services.ProductService;
+import com.webshop.sftWebshop.interfaces.IProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,7 +18,7 @@ import java.util.List;
 @RequestMapping("/api/product")
 @RequiredArgsConstructor
 public class ProductController {
-    private final ProductService productService;
+    private final IProductService productService;
     private final CurrentUserProvider currentUserProvider;
 
 

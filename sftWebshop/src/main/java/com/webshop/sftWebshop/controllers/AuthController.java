@@ -2,7 +2,7 @@ package com.webshop.sftWebshop.controllers;
 
 import com.webshop.sftWebshop.DTOs.LoginRequest;
 import com.webshop.sftWebshop.DTOs.RegisterRequest;
-import com.webshop.sftWebshop.services.AuthService;
+import com.webshop.sftWebshop.interfaces.IAuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthService authService;
+    private final IAuthService authService;
 
     @PostMapping("/register")
     public ResponseEntity<HttpStatus> register(@Valid @RequestBody RegisterRequest request) {

@@ -6,6 +6,8 @@ import com.webshop.sftWebshop.DTOs.ProductSearchResponse;
 import com.webshop.sftWebshop.DTOs.UserSearchResponse;
 import com.webshop.sftWebshop.config.CurrentUserProvider;
 import com.webshop.sftWebshop.enums.OperationStatus;
+import com.webshop.sftWebshop.interfaces.IProductService;
+import com.webshop.sftWebshop.interfaces.IUserService;
 import com.webshop.sftWebshop.models.Product;
 import com.webshop.sftWebshop.models.User;
 import com.webshop.sftWebshop.repositories.ProductRepository;
@@ -19,9 +21,9 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class ProductService {
+public class ProductService implements IProductService {
     private final ProductRepository productRepository;
-    private final UserService userService;
+    private final IUserService userService;
 
     public void saveProduct(ProductCreationForm form, Integer userId) {
         UserSearchResponse response = userService.findUserByUserId(userId);
@@ -35,7 +37,7 @@ public class ProductService {
                                                 .owner(currentUser)
                                                         .build();
 
-productRepository.save(newProduct);
+            productRepository.save(newProduct);
     }
 
     public List<ProductDTO> searchProductsByTitle(String title){

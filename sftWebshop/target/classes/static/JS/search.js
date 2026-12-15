@@ -108,5 +108,5 @@ function searchFromProfile(event) {
 
     if (!query) return;
 
-    window.location.href = `/dashboard?search=${encodeURIComponent(query)}`;
+    window.location.href = `/?search=${encodeURIComponent(query)}`;
 }

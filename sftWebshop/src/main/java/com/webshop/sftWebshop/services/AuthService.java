@@ -2,6 +2,7 @@ package com.webshop.sftWebshop.services;
 
 import com.webshop.sftWebshop.DTOs.LoginRequest;
 import com.webshop.sftWebshop.DTOs.RegisterRequest;
+import com.webshop.sftWebshop.interfaces.IAuthService;
 import com.webshop.sftWebshop.models.User;
 import com.webshop.sftWebshop.repositories.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,7 +18,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class AuthService {
+public class AuthService implements IAuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
